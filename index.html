@@ -312,3 +312,34 @@
     </script>
     </body>
 </html>
+// --- 11. 키보드 이벤트 연결 (PC용) ---
+
+document.addEventListener('keydown', (e) => {
+    // 게임 오버 상태가 아니거나 게임이 시작된 상태일 때만 동작
+    if (isGameOver) return; 
+
+    // console.log(e.key); // 어떤 키가 눌렸는지 확인하고 싶을 때 사용
+
+    switch (e.key) {
+        case 'ArrowLeft': // 왼쪽 화살표 키
+            e.preventDefault(); // 웹페이지 스크롤 방지
+            movePiece(-1, 0);
+            break;
+        case 'ArrowRight': // 오른쪽 화살표 키
+            e.preventDefault();
+            movePiece(1, 0);
+            break;
+        case 'ArrowDown': // 아래쪽 화살표 키 (소프트 드롭)
+            e.preventDefault();
+            movePiece(0, 1);
+            // 아래로 이동하면 점수 조금 추가 (선택 사항)
+            score += 1;
+            scoreDisplay.textContent = score;
+            break;
+        case 'ArrowUp': // 위쪽 화살표 키 (회전)
+        case ' ': // 스페이스 바 (회전)
+            e.preventDefault();
+            rotatePiece();
+            break;
+    }
+});
